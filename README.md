@@ -1,2 +1,30 @@
-# mazovia-fintech-security-program
-End-to-end Information Security Program, Cloud Security Architecture (Azure, Sentinel, KQL) &amp; GRC Framework (ISO 27001, NIS2, DORA).
+# Mazovia FinTech — Enterprise Information Security & GRC Program
+
+End-to-end Cloud Security Engineering, SOC Operations, and Governance, Risk & Compliance (GRC) portfolio designed for a simulated 180-employee FinTech organization operating under **EU NIS2**, **DORA**, and **ISO/IEC 27001:2022** frameworks.
+
+## Author Profile
+* **Education:** B.Eng. in Computer Science (Information Systems Security) | Executive MBA in Cybersecurity (in progress)
+* **Experience:** IT Security & Risk Internship at Bank Gospodarstwa Krajowego (BGK)
+* **Certifications & Training:** Microsoft Cybersecurity Analyst Specialization (SC-200 track)
+* **Target Roles:** Cloud Security Engineer, SOC Analyst, IT Security / GRC Specialist & Security Lead
+
+---
+
+## Program Roadmap & Deliverables (Stage I: Microsoft Azure)
+
+| Module | Security Domain | Technical Implementation (Azure) | Executive & GRC Deliverable | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | [Identity & Access Management](./01-iam-entra-id-governance/) | Microsoft Entra ID, RBAC (Least Privilege), MFA, PIM (JIT) | Access Control Policy (**ISO 27001 A.5.15–A.5.18**) | In Progress |
+| **02** | [Cloud Data & Cryptography](./02-data-protection-key-vault/) | Azure Storage Hardening, Encryption, Azure Key Vault | Data Protection & Key Management Procedure | Planned |
+| **03** | [Risk & Compliance Posture](./03-risk-compliance-defender-policy/) | Microsoft Defender for Cloud, Azure Policy, CIS / ISO Benchmarks | Enterprise Risk Register & Remediation Plan (**NIS2**) | Planned |
+| **04** | [Cloud SIEM & Threat Detection](./04-cloud-siem-sentinel-kql/) | Microsoft Sentinel, Log Analytics, Custom KQL Detection Rules | Incident Response Report & Root Cause Analysis | Planned |
+| **05** | [Zero-Trust Network & BCP](./05-zero-trust-network-bastion/) | VNet Segmentation, Subnets, NSG Rules, Azure Bastion | High-Level Security Design (HLD) & BCP (**NIS2 Art. 21**) | Planned |
+| **06** | [SOAR Automation & Honeypot](./06-soar-honeypot-mitre-nis2/) | Azure Honeypot VM, Sentinel, MITRE ATT&CK, Logic Apps Playbook | Post-Incident Audit & CSIRT Reporting (**NIS2 24h/72h**) | Planned |
+
+---
+
+## Stage II: Hybrid & On-Premises SOC Lab
+* **07:** VirtualBox Enterprise Lab (Wazuh SIEM/XDR + Windows Server Active Directory + Kali Linux Attack Simulation).
+
+## OpSec Notice
+All Tenant IDs, Subscription IDs, public IP addresses, and credentials are sanitized prior to publication.
