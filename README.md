@@ -10,21 +10,22 @@ End-to-end Cloud Security Engineering, SOC Operations, and Governance, Risk & Co
 
 ---
 
-| 02 | [Cloud Infrastructure & Linux Server Hardening](./02-azure-linux-server-hardening/README.md) | Ubuntu 24.04 LTS, SSH ED25519, UFW, Fail2ban, FinOps Hygiene | Infrastructure Hardening & Baseline Standard (ISO 27001 A.8.9) | Completed |
+## Program Roadmap & Deliverables (Stage I: Microsoft Azure)
 
 | Module | Security Domain | Technical Implementation (Azure) | Executive & GRC Deliverable | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **01** | [Identity & Access Management](./01-iam-entra-id-governance/) | Microsoft Entra ID, RBAC (Least Privilege), MFA, PIM (JIT) | Access Control Policy (**ISO 27001 A.5.15–A.5.18**) | In Progress |
-| **02** | [Cloud Data & Cryptography](./02-data-protection-key-vault/) | Azure Storage Hardening, Encryption, Azure Key Vault | Data Protection & Key Management Procedure | Planned |
+| **02** | [Cloud Infrastructure & Linux Server Hardening](./02-azure-linux-server-hardening/README.md) | Ubuntu 24.04 LTS, SSH ED25519, UFW, Fail2ban, FinOps Hygiene | Infrastructure Hardening & Baseline Standard (**ISO 27001 A.8.9**) | Completed |
 | **03** | [Risk & Compliance Posture](./03-risk-compliance-defender-policy/) | Microsoft Defender for Cloud, Azure Policy, CIS / ISO Benchmarks | Enterprise Risk Register & Remediation Plan (**NIS2**) | Planned |
 | **04** | [Cloud SIEM & Threat Detection](./04-cloud-siem-sentinel-kql/) | Microsoft Sentinel, Log Analytics, Custom KQL Detection Rules | Incident Response Report & Root Cause Analysis | Planned |
 | **05** | [Zero-Trust Network & BCP](./05-zero-trust-network-bastion/) | VNet Segmentation, Subnets, NSG Rules, Azure Bastion | High-Level Security Design (HLD) & BCP (**NIS2 Art. 21**) | Planned |
 | **06** | [SOAR Automation & Honeypot](./06-soar-honeypot-mitre-nis2/) | Azure Honeypot VM, Sentinel, MITRE ATT&CK, Logic Apps Playbook | Post-Incident Audit & CSIRT Reporting (**NIS2 24h/72h**) | Planned |
+| **07** | [Cloud Data & Cryptography](./07-data-protection-key-vault/) | Azure Storage Hardening, Encryption, Azure Key Vault | Data Protection & Key Management Procedure | Planned |
 
 ---
 
 ## Stage II: Hybrid & On-Premises SOC Lab
-* **07:** VirtualBox Enterprise Lab (Wazuh SIEM/XDR + Windows Server Active Directory + Kali Linux Attack Simulation).
+* **08:** VirtualBox Enterprise Lab (Wazuh SIEM/XDR + Windows Server Active Directory + Kali Linux Attack Simulation).
 
 ## OpSec Notice
 All Tenant IDs, Subscription IDs, public IP addresses, and credentials are sanitized prior to publication.
