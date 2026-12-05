@@ -27,3 +27,10 @@ sudo ufw status verbose
 sudo fail2ban-client status sshd
 sudo sshd -T | grep passwordauthentication
 free -h
+```
+
+## Verification Evidence
+
+![Server Hardening Verification](./hardening-verification.png)
+
+![Firewall & Swap Verification](./firewall-and-swap.png)
