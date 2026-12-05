@@ -10,7 +10,7 @@ End-to-end Cloud Security Engineering, SOC Operations, and Governance, Risk & Co
 
 ---
 
-## Program Roadmap & Deliverables (Stage I: Microsoft Azure)
+| 02 | [Cloud Infrastructure & Linux Server Hardening](./02-azure-linux-server-hardening/README.md) | Ubuntu 24.04 LTS, SSH ED25519, UFW, Fail2ban, FinOps Hygiene | Infrastructure Hardening & Baseline Standard (ISO 27001 A.8.9) | Completed |
 
 | Module | Security Domain | Technical Implementation (Azure) | Executive & GRC Deliverable | Status |
 | :--- | :--- | :--- | :--- | :--- |
