@@ -1,3 +1,5 @@
+[🇬🇧 English Version](#module-04-cloud-siem-threat-detection--incident-response) | [🇵🇱 Wersja Polska](#moduł-04-cloud-siem-wykrywanie-zagrożeń-i-reagowanie-na-incydenty-incident-response)
+
 # Module 04: Cloud SIEM, Threat Detection & Incident Response
 
 ## 1. Executive Summary & Objective
@@ -70,7 +72,12 @@ Syslog
 ---
 
 ## 5. Verification Evidence
-* *(Upload your screenshots of the Incident Attack Graph showing `azureuser` $\leftrightarrow$ `vm-ubuntu-01` and the closed incident queue into an `assets/` subfolder and link them here).*
+
+
+
+* Verified via Microsoft Defender XDR Incident Attack Graph (entity correlation: `azureuser` ↔ `vm-ubuntu-01`) and closed incident queue audit trail.
+
+
 
 
 # Moduł 04: Cloud SIEM, Wykrywanie Zagrożeń i Reagowanie na Incydenty (Incident Response)
