@@ -71,3 +71,78 @@ Syslog
 
 ## 5. Verification Evidence
 * *(Upload your screenshots of the Incident Attack Graph showing `azureuser` $\leftrightarrow$ `vm-ubuntu-01` and the closed incident queue into an `assets/` subfolder and link them here).*
+
+
+# Moduł 04: Cloud SIEM, Wykrywanie Zagrożeń i Reagowanie na Incydenty (Incident Response)
+
+## 1. Podsumowanie wykonawcze i cel projektu
+Moduł demonstruje wdrożenie kompletnego, chmurowego potoku monitorowania bezpieczeństwa (SIEM/XDR) dla organizacji **Mazovia FinTech**. Telemetria z zahardowanego serwera Linux (`vm-ubuntu-01`) jest przesyłana do usługi **Microsoft Sentinel** za pośrednictwem agenta **Azure Monitor Agent (AMA)**, analizowana za pomocą autorskich reguł detekcji **KQL** zmapowanych na macierz **MITRE ATT&CK**, a następnie obsługiwana zgodnie z wymogami dyrektywy **UE NIS2**, rozporządzenia **DORA** oraz normy **ISO/IEC 27001:2022**.
+
+---
+
+## 2. Architektura telemetrii i detekcji
+* **Monitorowany zasób:** `vm-ubuntu-01` (Ubuntu 24.04 LTS, region Azure Sweden Central)
+* **Potok zbierania logów:** `Syslog` (kategorie `auth` / `authpriv`) → Azure Monitor Agent (AMA) → Data Collection Rule (DCR) → Log Analytics Workspace (`law-mazovia-sec-01`)
+* **Silnik SIEM / XDR:** Microsoft Sentinel zintegrowany z ujednoliconym portalem Microsoft Defender XDR
+* **Higiena kosztowa (FinOps):** Maszyna wirtualna zatrzymana z cofnięciem przydziału (`Stopped (deallocated)`) natychmiast po zakończeniu testów (`0,00 EUR/h` kosztów mocy obliczeniowej).
+
+### Autorska reguła detekcji (KQL)
+* **Nazwa reguły:** *Linux Privilege Escalation and Local Account Creation via Sudo*
+* **Poziom ważności (Severity):** Wysoki (*High*)
+* **Mapowanie MITRE ATT&CK:**
+  * **T1548.003** – Abuse Elevation Control Mechanism: Sudo and Sudo Caching (*Eskalacja uprawnień*)
+  * **T1136.001** – Create Account: Local Account (*Utrwalenie dostępu / Persistence*)
+  * **T1003.008** – OS Credential Dumping: `/etc/passwd` and `/etc/shadow` (*Pozyskiwanie poświadczeń*)
+
+```kql
+Syslog
+| where Facility in ("auth", "authpriv")
+| where ProcessName == "sudo"
+| where SyslogMessage has_any ("useradd", "usermod", "userdel", "/etc/shadow", "visudo", "chmod +s")
+| extend Actor = extract(@"^\s*([^\s:]+)", 1, SyslogMessage)
+| extend ExecutedCommand = extract(@"COMMAND=(.+)$", 1, SyslogMessage)
+| project TimeGenerated, Computer, Actor, ExecutedCommand, SyslogMessage
+```
+
+---
+
+## 3. Raport z obsługi incydentu i analiza przyczyn źródłowych (RCA)
+
+### Metadane incydentu
+| Parametr | Wartość |
+| :--- | :--- |
+| **Identyfikatory zgłoszeń** | `1` – `57` (Kolejka Microsoft Defender / Sentinel) |
+| **Czas wykrycia zdarzenia** | `2026-12-11 12:02:51 UTC` |
+| **Monitorowany host** | `vm-ubuntu-01` |
+| **Konto inicjujące** | `azureuser` |
+| **Status końcowy** | `Closed` (Zamknięty) |
+| **Klasyfikacja** | `Benign Positive — Security Testing` (Łagodny pozytywny — testowanie bezpieczeństwa) |
+
+### Oś czasu i rekonstrukcja symulacji ataku
+1. **12:02 UTC – Wykonanie symulacji:** Przeprowadzono kontrolowaną symulację nadużycia uprawnień przez SSH na hoście `vm-ubuntu-01` z użyciem `sudo` (odczyt pliku `/etc/shadow` oraz utworzenie tymczasowego konta lokalnego `svc_backup_temp`, a następnie jego usunięcie poleceniem `userdel`).
+2. **12:05 UTC – Ingestia logów:** Agent AMA przekazał zdarzenia `authpriv` z usługi Syslog do obszaru roboczego `law-mazovia-sec-01` (tabela `Syslog`, zweryfikowano 57 rekordów).
+3. **12:43 UTC – Generowanie alertów i korelacja encji:** Zaplanowana reguła analityczna wygenerowała alerty o wysokim priorytecie, łącząc na wykresie incydentu (*Incident Attack Graph*) encję hosta `vm-ubuntu-01` oraz konta `azureuser`.
+4. **Triage SOC i zamknięcie:** Potwierdzono pochodzenie komend w ramach autoryzowanych testów bezpieczeństwa, udokumentowano wynik analizy w notatce zamknięcia (*Closing notes*) i zamknięto wszystkie zgłoszenia.
+
+### Analiza przyczyn źródłowych (RCA): Zalew duplikatów alertów i tuning SOC
+* **Obserwacja:** Reguła wygenerowała **57 oddzielnych incydentów** dla pojedynczej sekwencji testowej.
+* **Przyczyna źródłowa:** Rozbieżność między częstotliwością uruchamiania zapytania (`5 minut`) a oknem przeszukiwania logów wstecz (`5 godzin`), połączona z generowaniem osobnego alertu dla każdego zdarzenia. Co 5 minut silnik ponownie analizował te same zdarzenia historyczne z ostatnich 5 godzin i tworzył zduplikowane zgłoszenia.
+* **Działania naprawcze i tuning:**
+  1. Wyłączono regułę laboratoryjną po zakończeniu ćwiczenia, aby wyeliminować zbędny szum w kolejce.
+  2. Zdefiniowano standard konfiguracyjny dla środowiska produkcyjnego: wyrównanie okna przeszukiwania (**Lookback period = `5m`**) do harmonogramu uruchamiania (**Query frequency = `5m`**) oraz włączenie grupowania zdarzeń w jeden alert (*Event Grouping*) w celu eliminacji zjawiska *Alert Fatigue*.
+
+---
+
+## 4. Zgodność regulacyjna i Governance (NIS2 / DORA / ISO 27001)
+
+| Regulacja / Norma | Wymaganie / Artykuł | Realizacja techniczna i procesowa |
+| :--- | :--- | :--- |
+| **Dyrektywa UE NIS2** | **Art. 21 ust. 2 lit. b** – Obsługa incydentów | Ustrukturyzowany proces analizy (triage), korelacja encji oraz udokumentowana analiza przyczyn źródłowych (RCA) w systemie SIEM. |
+| **Dyrektywa UE NIS2** | **Art. 23** – Obowiązki sprawozdawcze do CSIRT | Ocena zdarzenia pod kątem progów raportowania (24h wczesne ostrzeżenie, 72h zgłoszenie incydentu); zakwalifikowano jako **niepodlegające zgłoszeniu** (kontrolowany test wewnętrzny bez wpływu na ciągłość usług). |
+| **Rozporządzenie DORA** | **Art. 17–19** – Zarządzanie incydentami ICT | Standaryzowana klasyfikacja incydentów (*Benign Positive*), zachowanie ścieżki audytowej w Log Analytics oraz tuning reguł po incydencie. |
+| **ISO/IEC 27001:2022** | **A.5.24–A.5.28, A.8.15, A.8.16** | Centralne gromadzenie logów poza monitorowanym serwerem oraz zautomatyzowane monitorowanie uprzywilejowanych operacji. |
+
+---
+
+## 5. Dowody weryfikacji
+* Działanie detekcji oraz obsługi zgłoszeń potwierdzono za pomocą wykresu powiązań **Incident Attack Graph** w Microsoft Defender XDR (korelacja encji `azureuser` ↔ `vm-ubuntu-01`) oraz ścieżki audytowej zamkniętej kolejki incydentów w Microsoft Sentinel.
