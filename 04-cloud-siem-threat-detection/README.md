@@ -1,3 +1,6 @@
+<img width="1920" height="1013" alt="03-closed-incidents-queue" src="https://github.com/user-attachments/assets/8a93edc6-956d-411c-a506-a95cbc525920" />
+<img width="1870" height="990" alt="02-incident-attack-graph" src="https://github.com/user-attachments/assets/1c060f75-e9c1-4979-9c7e-4f06c6744002" />
+<img width="1920" height="988" alt="01-kql-detection-rule" src="https://github.com/user-attachments/assets/fa7d1552-5912-4fd5-b9c6-fa8070004505" />
 [🇬🇧 English Version](#module-04-cloud-siem-threat-detection--incident-response) | [🇵🇱 Wersja Polska](#moduł-04-cloud-siem-wykrywanie-zagrożeń-i-reagowanie-na-incydenty-incident-response)
 
 # Module 04: Cloud SIEM, Threat Detection & Incident Response
