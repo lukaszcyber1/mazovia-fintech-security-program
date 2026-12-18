@@ -56,16 +56,16 @@ These controls support the program's alignment with **EU NIS2**, **DORA**, and *
 ## Verification Evidence
 
 ### 1. Before Hardening (Public IP & Open SSH Port 22)
-![vm-ubuntu-01 networking before hardening](screenshots/05_01_vm_networking_before.png)
+![vm-ubuntu-01 networking before hardening](screenshots/05_01_vm_networking_before.png.png)
 
 ### 2. After Hardening (No Public IP, SSH Removed, Subnet + NIC NSG)
-![vm-ubuntu-01 networking after hardening](screenshots/05_02_vm_networking_after.png)
+![vm-ubuntu-01 networking after hardening](screenshots/05_02_vm_networking_after.png.png)
 
 ### 3. BCP OS Disk Snapshot (`snap-vm-ubuntu-01-bcp`)
-![snap-vm-ubuntu-01-bcp snapshot properties](screenshots/05_03_bcp_snapshot.png)
+![snap-vm-ubuntu-01-bcp snapshot properties](screenshots/05_03_bcp_snapshot.png.png)
 
 ### 4. Resource Group Summary (`RG-Cloud-Lab` — 11/11 Resources)
-![RG-Cloud-Lab resource summary](screenshots/05_04_rg_summary.png)
+![RG-Cloud-Lab resource summary](screenshots/05_04_rg_summary.png.png)
 
 ## Residual Risks & Next Steps
 
@@ -135,16 +135,16 @@ Wdrożone mechanizmy wspierają zgodność programu z wymogami **EU NIS2**, **DO
 ## Dokumentacja wizualna
 
 ### 1. Stan przed utwardzeniem (publiczny IP i otwarty port SSH 22)
-![Stan sieci vm-ubuntu-01 przed utwardzeniem](screenshots/05_01_vm_networking_before.png)
+![Stan sieci vm-ubuntu-01 przed utwardzeniem](screenshots/05_01_vm_networking_before.png.png)
 
 ### 2. Stan po utwardzeniu (brak publicznego IP, usunięty SSH, NSG na podsieci i NIC)
-![Stan sieci vm-ubuntu-01 po utwardzeniu](screenshots/05_02_vm_networking_after.png)
+![Stan sieci vm-ubuntu-01 po utwardzeniu](screenshots/05_02_vm_networking_after.png.png)
 
 ### 3. Migawka dysku systemowego BCP (`snap-vm-ubuntu-01-bcp`)
-![Właściwości migawki snap-vm-ubuntu-01-bcp](screenshots/05_03_bcp_snapshot.png)
+![Właściwości migawki snap-vm-ubuntu-01-bcp](screenshots/05_03_bcp_snapshot.png.png)
 
 ### 4. Podsumowanie grupy zasobów (`RG-Cloud-Lab` — 11/11 zasobów)
-![Podsumowanie zasobów w RG-Cloud-Lab](screenshots/05_04_rg_summary.png)
+![Podsumowanie zasobów w RG-Cloud-Lab](screenshots/05_04_rg_summary.png.png)
 
 ## Ryzyka rezydualne i kolejne kroki
 
