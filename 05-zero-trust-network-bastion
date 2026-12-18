@@ -11,18 +11,18 @@ These controls support the program's alignment with **EU NIS2**, **DORA**, and *
 ## Scope of Implemented Changes
 
 1. **Network Segmentation (`vnet-swedencentral-2`)**
-   * Created an isolated subnet **`snet-data-isolated`** alongside **`snet-swedencentral-1`** (`172.16.0.0/24`).
-   * Deployed Network Security Group **`nsg-data-isolated`** and associated it with `snet-data-isolated`.
-   * Added an explicit inbound deny rule: **`Deny-All-Inbound-ZeroTrust`** (Priority: `4000`, Source: `Any`, Source port: `*`, Destination: `Any`, Destination port: `*`, Protocol: `Any`, Action: `Deny`).
+   - Created an isolated subnet **`snet-data-isolated`** alongside **`snet-swedencentral-1`** (`172.16.0.0/24`).
+   - Deployed Network Security Group **`nsg-data-isolated`** and associated it with `snet-data-isolated`.
+   - Added an explicit inbound deny rule: **`Deny-All-Inbound-ZeroTrust`** (Priority: `4000`, Source: `Any`, Source port: `*`, Destination: `Any`, Destination port: `*`, Protocol: `Any`, Action: `Deny`).
 
 2. **Workload Hardening (`vm-ubuntu-01`)**
-   * Removed the inbound rule **`300 SSH`** (`TCP/22`, Source: `Any`, Action: `Allow`) from **`vmubuntu01nsg199`**.
-   * Associated **`vmubuntu01nsg199`** at the subnet level (`snet-swedencentral-1`) in addition to the NIC (`vm-ubuntu-01841`) for layered filtering.
-   * Disassociated and permanently deleted public IP **`vmubuntu01ip444`** (`4.223.132.206`). The VM now operates solely on private IP **`172.16.0.4`**, while **`vnet-swedencentral-2-bastion`** is deployed in the resource group for private administrative access without exposing SSH to the internet.
+   - Removed the inbound rule **`300 SSH`** (`TCP/22`, Source: `Any`, Action: `Allow`) from **`vmubuntu01nsg199`**.
+   - Associated **`vmubuntu01nsg199`** at the subnet level (`snet-swedencentral-1`) in addition to the NIC (`vm-ubuntu-01841`) for layered filtering.
+   - Disassociated and permanently deleted public IP **`vmubuntu01ip444`** (`4.223.132.206`). The VM now operates solely on private IP **`172.16.0.4`**, while **`vnet-swedencentral-2-bastion`** is deployed in the resource group for private administrative access without exposing SSH to the internet.
 
 3. **BCP Recovery Point (OS Disk Snapshot)**
-   * Created a full read-only snapshot **`snap-vm-ubuntu-01-bcp`** of OS disk **`vm-ubuntu-01_disk1_c7885155d5654c31a433b866a5fd78d5`** (`30 GiB`, `Sweden Central`, created `2026-12-17 19:21:50`).
-   * Configuration: **Full** snapshot, **Standard HDD (Zone-Redundant Storage / ZRS)**, encryption with **Platform-managed key (PMK)**, state: **Available** (`100%`, `Succeeded`).
+   - Created a full read-only snapshot **`snap-vm-ubuntu-01-bcp`** of OS disk **`vm-ubuntu-01_disk1_c7885155d5654c31a433b866a5fd78d5`** (`30 GiB`, `Sweden Central`, created `2026-12-17 19:21:50`).
+   - Configuration: **Full** snapshot, **Standard HDD (Zone-Redundant Storage / ZRS)**, encryption with **Platform-managed key (PMK)**, state: **Available** (`100%`, `Succeeded`).
 
 ## Before vs. After Comparison
 
@@ -69,10 +69,12 @@ These controls support the program's alignment with **EU NIS2**, **DORA**, and *
 
 ## Residual Risks & Next Steps
 
-* **Snapshot network access:** `snap-vm-ubuntu-01-bcp` currently keeps the default **`AllowAll` (Public endpoints)** access setting on the snapshot resource itself (the VM has no public IP). In production, restrict this under *Settings → Networking* using Private Endpoints or disable public access.
-* **Encryption keys:** The snapshot uses a platform-managed key (PMK). For regulated workloads, consider customer-managed keys (CMK) via a Disk Encryption Set.
-* **Recovery validation:** Perform a restore test from `snap-vm-ubuntu-01-bcp` to a temporary disk/VM and measure actual Recovery Time Objective (RTO).
-* **Additional evidence (optional):** Add a cropped screenshot of `nsg-data-isolated` inbound rules displaying rule `4000 Deny-All-Inbound-ZeroTrust` with the **Action** column fully visible.
+- **Snapshot network access:** `snap-vm-ubuntu-01-bcp` currently keeps the default **`AllowAll` (Public endpoints)** access setting on the snapshot resource itself (the VM has no public IP). In production, restrict this under *Settings → Networking* using Private Endpoints or disable public access.
+- **Encryption keys:** The snapshot uses a platform-managed key (PMK). For regulated workloads, consider customer-managed keys (CMK) via a Disk Encryption Set.
+- **Recovery validation:** Perform a restore test from `snap-vm-ubuntu-01-bcp` to a temporary disk/VM and measure actual Recovery Time Objective (RTO).
+- **Additional evidence (optional):** Add a cropped screenshot of `nsg-data-isolated` inbound rules displaying rule `4000 Deny-All-Inbound-ZeroTrust` with the **Action** column fully visible.
+
+
 
 
 [🇬🇧 English](README.md) | **🇵🇱 Polski**
@@ -88,18 +90,18 @@ Wdrożone mechanizmy wspierają zgodność programu z wymogami **EU NIS2**, **DO
 ## Zakres wykonanych zmian
 
 1. **Segmentacja sieci (`vnet-swedencentral-2`)**
-   * Utworzono izolowaną podsieć **`snet-data-isolated`** obok podsieci **`snet-swedencentral-1`** (`172.16.0.0/24`).
-   * Wdrożono sieciową grupę zabezpieczeń **`nsg-data-isolated`** i skojarzono ją z podsiecią `snet-data-isolated`.
-   * Dodano jawną regułę blokującą cały ruch przychodzący: **`Deny-All-Inbound-ZeroTrust`** (Priorytet: `4000`, Port: `Dowolny`, Protokół: `Dowolny`, Źródło: `Dowolny`, Lokalizacja docelowa: `Dowolny`, Akcja: `Deny`).
+   - Utworzono izolowaną podsieć **`snet-data-isolated`** obok podsieci **`snet-swedencentral-1`** (`172.16.0.0/24`).
+   - Wdrożono sieciową grupę zabezpieczeń **`nsg-data-isolated`** i skojarzono ją z podsiecią `snet-data-isolated`.
+   - Dodano jawną regułę blokującą cały ruch przychodzący: **`Deny-All-Inbound-ZeroTrust`** (Priorytet: `4000`, Port: `Dowolny`, Protokół: `Dowolny`, Źródło: `Dowolny`, Lokalizacja docelowa: `Dowolny`, Akcja: `Deny`).
 
 2. **Utwardzenie maszyny wirtualnej (`vm-ubuntu-01`)**
-   * Usunięto regułę ruchu przychodzącego **`300 SSH`** (`TCP/22`, Źródło: `Dowolne`, Akcja: `Allow`) z grupy **`vmubuntu01nsg199`**.
-   * Skojarzono grupę **`vmubuntu01nsg199`** również na poziomie podsieci **`snet-swedencentral-1`**, oprócz interfejsu sieciowego **`vm-ubuntu-01841`** (warstwowe filtrowanie ruchu).
-   * Odłączono i całkowicie usunięto publiczny adres IP **`vmubuntu01ip444`** (`4.223.132.206`). Maszyna działa teraz wyłącznie na prywatnym adresie **`172.16.0.4`**, a w grupie zasobów znajduje się host **`vnet-swedencentral-2-bastion`** zapewniający bezpieczny dostęp administracyjny bez otwierania portu SSH w Internecie.
+   - Usunięto regułę ruchu przychodzącego **`300 SSH`** (`TCP/22`, Źródło: `Dowolne`, Akcja: `Allow`) z grupy **`vmubuntu01nsg199`**.
+   - Skojarzono grupę **`vmubuntu01nsg199`** również na poziomie podsieci **`snet-swedencentral-1`**, oprócz interfejsu sieciowego **`vm-ubuntu-01841`** (warstwowe filtrowanie ruchu).
+   - Odłączono i całkowicie usunięto publiczny adres IP **`vmubuntu01ip444`** (`4.223.132.206`). Maszyna działa teraz wyłącznie na prywatnym adresie **`172.16.0.4`**, a w grupie zasobów znajduje się host **`vnet-swedencentral-2-bastion`** zapewniający bezpieczny dostęp administracyjny bez otwierania portu SSH w Internecie.
 
 3. **Punkt odtwarzania BCP (migawka dysku OS)**
-   * Utworzono pełną migawkę tylko do odczytu **`snap-vm-ubuntu-01-bcp`** dla dysku systemowego **`vm-ubuntu-01_disk1_c7885155d5654c31a433b866a5fd78d5`** (`30 GiB`, `Sweden Central`, utworzona `17.12.2026, 19:21:50`).
-   * Konfiguracja: typ **`Pełne`**, magazyn **`HDD w warstwie Standardowa (magazyn strefowo nadmiarowy / ZRS)`**, szyfrowanie **`Klucz zarządzany przez platformę (PMK)`**, status **`Dostępna`** (`100%`, `Succeeded`).
+   - Utworzono pełną migawkę tylko do odczytu **`snap-vm-ubuntu-01-bcp`** dla dysku systemowego **`vm-ubuntu-01_disk1_c7885155d5654c31a433b866a5fd78d5`** (`30 GiB`, `Sweden Central`, utworzona `17.12.2026, 19:21:50`).
+   - Konfiguracja: typ **`Pełne`**, magazyn **`HDD w warstwie Standardowa (magazyn strefowo nadmiarowy / ZRS)`**, szyfrowanie **`Klucz zarządzany przez platformę (PMK)`**, status **`Dostępna`** (`100%`, `Succeeded`).
 
 ## Porównanie stanu: PRZED vs PO
 
@@ -146,7 +148,7 @@ Wdrożone mechanizmy wspierają zgodność programu z wymogami **EU NIS2**, **DO
 
 ## Ryzyka rezydualne i kolejne kroki
 
-* **Dostęp sieciowy do migawki:** we właściwościach `snap-vm-ubuntu-01-bcp` pozostawiono domyślne ustawienie **`Publiczne punkty końcowe (AllowAll)`** dla samego zasobu migawki (maszyna wirtualna nie ma publicznego IP). Na produkcji należy ograniczyć je w *Ustawienia → Sieć* przez prywatny punkt końcowy (Private Endpoint) lub wyłączyć dostęp publiczny.
-* **Klucze szyfrowania:** migawka używa klucza zarządzanego przez platformę (PMK). W przypadku środowisk regulowanych warto rozważyć klucze zarządzane przez klienta (CMK) z użyciem Disk Encryption Set.
-* **Walidacja odtworzenia:** kolejnym krokiem BCP jest próbne utworzenie dysku/maszyny z `snap-vm-ubuntu-01-bcp` i zmierzenie rzeczywistego czasu odtworzenia (RTO).
-* **Opcjonalne uzupełnienie dowodów:** warto dodać przycięty zrzut reguł przychodzących `nsg-data-isolated` z w pełni widoczną kolumną **Akcja** dla reguły `4000 Deny-All-Inbound-ZeroTrust`.
+- **Dostęp sieciowy do migawki:** we właściwościach `snap-vm-ubuntu-01-bcp` pozostawiono domyślne ustawienie **`Publiczne punkty końcowe (AllowAll)`** dla samego zasobu migawki (maszyna wirtualna nie ma publicznego IP). Na produkcji należy ograniczyć je w *Ustawienia → Sieć* przez prywatny punkt końcowy (Private Endpoint) lub wyłączyć dostęp publiczny.
+- **Klucze szyfrowania:** migawka używa klucza zarządzanego przez platformę (PMK). W przypadku środowisk regulowanych warto rozważyć klucze zarządzane przez klienta (CMK) z użyciem Disk Encryption Set.
+- **Walidacja odtworzenia:** kolejnym krokiem BCP jest próbne utworzenie dysku/maszyny z `snap-vm-ubuntu-01-bcp` i zmierzenie rzeczywistego czasu odtworzenia (RTO).
+- **Opcjonalne uzupełnienie dowodów:** warto dodać przycięty zrzut reguł przychodzących `nsg-data-isolated` z w pełni widoczną kolumną **Akcja** dla reguły `4000 Deny-All-Inbound-ZeroTrust`.
